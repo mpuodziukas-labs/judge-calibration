@@ -1,0 +1,6 @@
+# Changelog
+
+| Date | Change |
+|---|---|
+| 2026-11-26 | feat: calibration gate with kappa, weighted kappa, seeded bootstrap interval and two bias probes, six seeded graders, mutation check |
+| 2026-11-26 | fix: probe tolerance compared as exact fractions, huge ints and non-finite tolerance refused with ValueError, undefined bootstrap resample scores -1.0, 24 mutants scored on every check, every test file run in verify and CI, README wording for the 92 percent setting and quadratic weights |
