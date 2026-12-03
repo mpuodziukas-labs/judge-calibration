@@ -15,7 +15,7 @@ python3 -I verify.py
 python3 -m unittest discover -s tests -p "test_*.py"
 ```
 
-`verify.py` runs the six graders, the score variant, a determinism check, a hostile-input check, five rule checks with known answers, the engine tests (every test file except `tests/test_spec.py`, which runs `verify.py`), a seed check and the mutation check. It prints one line each, ends with `VERIFY N/N` and exits 1 on any miss. Any argument prints usage and exits 2. It needs Python 3.9 or newer and no network. Mutant copies of the engine are written to `.tmp/` (gitignored); inside them only, the default resample count is 100 to keep the run short. Only `verify.py` and `evaluate.py` are commands, the other modules are libraries.
+`verify.py` runs the six graders, the score variant, a determinism check, a hostile-input check, five rule checks with known answers, the engine tests (every test file except `tests/test_spec.py`, which runs `verify.py`), a seed check and the mutation check. It prints one line each, ends with `VERIFY N/N` and exits 1 on any miss. Any argument prints usage and exits 2. It needs Python 3.10 or newer and no network. Mutant copies of the engine are written to `.tmp/` (gitignored); inside them only, the default resample count is 100 to keep the run short. Only `verify.py` and `evaluate.py` are commands, the other modules are libraries.
 
 ## The gate
 
