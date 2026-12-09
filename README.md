@@ -2,6 +2,8 @@
 
 Proves: a calibration check measures an automated grader against human labels and refuses a grader that only looks accurate, using a kappa lower bound and two bias probes, and a mutation check shows that each rule matters.
 
+Run: `python3 -I verify.py` (standard library only).
+
 A grader here is any function that labels an answer pass or fail. The check compares it with human labels in standard-library Python 3. Raw agreement alone never accepts a grader.
 
 ## Honesty Statement
