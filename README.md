@@ -116,3 +116,5 @@ VERIFY 18/18
 - The probes cover length and position only. Other biases are not checked.
 - The threshold, the probe tolerance and the resample count are stated choices, not derived ones.
 - No real model, no real human labels and no real task were measured.
+
+Requirements: Python 3, pytest

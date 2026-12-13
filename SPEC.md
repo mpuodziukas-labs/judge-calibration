@@ -32,3 +32,13 @@ Each requirement is pass or fail. `verify.py` and the tests check them. Names be
 - R13. `verify.py` ends with `VERIFY N/N` and exits 0 only when N equals the total. Its test check runs every `tests/test_*.py` except `tests/test_spec.py` (which runs `verify.py` itself) and counts the tests of all of them. A test run that executes zero tests, or finds zero files, fails. CI runs every `tests/test_*.py` through `unittest discover`. Any unknown argument prints usage and exits 2. A full run takes under 90 seconds.
 - R14. Every README figure is printed by a command and the README Results block equals the live output of `verify.py`. The README states that no real model and no real human labels were measured and lists what is not covered. Every file is ASCII only. The README states that the weights are quadratic and that 92 percent is the generator setting, next to the measured agreement.
 - R15. Only `verify.py` and `evaluate.py` are commands. `calibration.py`, `mutants.py`, `scenarios.py` and `hostile_cases.py` are libraries with no command line: run as a script they print nothing and exit 0, and they have no argument handling.
+
+## Commands
+
+| step | command | what it proves |
+|---|---|---|
+| oracle | `python3 -I verify.py` | prints each check and the mutation self-check, exits 1 on any miss |
+| tests | `make test` | the steps in the Makefile test target pass; it prints `need: pip install pytest` and exits 1 when pytest is missing |
+| mutants | `make mutants` | exit 1 if any mutant survives or if fewer than 3 are defined |
+| regen | `make regen` | nothing is generated, a cold clone stays clean |
+| check | `make check` | every tracked python file compiles and SPEC.md exists |

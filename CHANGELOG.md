@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-13
+- feat: add make targets and spec
+
 | Date | Change |
 |---|---|
 | 2026-11-26 | feat: calibration gate with kappa, weighted kappa, seeded bootstrap interval and two bias probes, six seeded graders, mutation check |
