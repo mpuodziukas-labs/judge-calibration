@@ -1,6 +1,6 @@
 # judge-calibration
 
-Proves: a calibration check measures an automated grader against human labels and refuses a grader that only looks accurate, using a kappa lower bound and two bias probes, and a mutation check shows that each rule matters.
+Shows: a calibration check measures an automated grader against human labels and refuses a grader that only looks accurate, using a kappa lower bound and two bias probes, and a mutation check shows that each rule matters.
 
 Run: `python3 -I verify.py` (standard library only).
 
