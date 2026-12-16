@@ -1,6 +1,28 @@
 # judge-calibration
 
-Shows: a calibration check measures an automated grader against human labels and refuses a grader that only looks accurate, using a kappa lower bound and two bias probes, and a mutation check shows that each rule matters.
+Shows: a calibration check measures an automated grader against human labels and refuses a grader that only looks accurate. It uses a kappa lower bound and two bias probes. A mutation check shows that each rule matters.
+
+<!-- if-then:begin sha=7e6f316e -->
+Refuses a grader that only looks accurate, using a kappa lower bound and bias probes.
+
+| if | then | expect |
+|---|---|---|
+| you want to see planted lenient, random and biased graders refused and 24 planted mutants killed | run `python3 -I verify.py` | exit 0, last lines below |
+
+```text
+mutant weighted_interval_unweighted_function: KILLED (must fail weighted_reference; failed weighted_reference)
+mutant gate_seed_ignored: KILLED (must fail gate_arguments; failed gate_arguments)
+mutant gate_resamples_ignored: KILLED (must fail gate_arguments; failed gate_arguments)
+mutants killed 24/24
+VERIFY 18/18
+```
+
+| caught | limit |
+|---|---|
+| grader_lenient refused at kappa lower bound 0.189 despite agreement 0.926; grader_random refused; grader_length_biased refused by length_probe gap 0.382; grader_position_biased refused by position_probe gap 0.566; mutants killed 24/24; VERIFY 18/18 | Two raters only, pass or fail labels and 1 to 5 scores only. Human labels are taken as ground truth. Probes cover length and position bias only. |
+
+Exit 0 means these checks passed on this repo's own cases. It does not grade any other result.
+<!-- if-then:end -->
 
 Run: `python3 -I verify.py` (standard library only).
 
@@ -8,7 +30,7 @@ A grader here is any function that labels an answer pass or fail. The check comp
 
 ## Honesty Statement
 
-All graders and labels are synthetic: they are generated from fixed seeds inside this repository. No real model and no real human labels were measured. A pass shows the gate behaves as specified on these sets, not that it suits any particular grader or task.
+All graders and labels are synthetic: they are generated from fixed seeds inside this repository. This repo measures no real model and no real human labels. A pass shows the gate behaves as specified on these sets, not that it suits any particular grader or task.
 
 ## Quickstart
 
@@ -19,13 +41,13 @@ python3 -m unittest discover -s tests -p "test_*.py"
 
 The selftest is `make selftest`, which runs `mutants.py`, the planted-breakage run.
 
-`verify.py` runs the six graders, the score variant, a determinism check, a hostile-input check, five rule checks with known answers, the engine tests (every test file except `tests/test_spec.py`, which runs `verify.py`), a seed check and the mutation check. It prints one line each, ends with `VERIFY N/N` and exits 1 on any miss. Any argument prints usage and exits 2. It needs Python 3.10 or newer and no network. Mutant copies of the engine are written to `.tmp/` (gitignored); inside them only, the default resample count is 100 to keep the run short. Only `verify.py` and `evaluate.py` are commands, the other modules are libraries.
+`verify.py` runs the six graders, the score variant, a determinism check, a hostile-input check and five rule checks with known answers. It also runs the engine tests (every test file except `tests/test_spec.py`, which runs `verify.py`), a seed check and the mutation check. It prints one line each, ends with `VERIFY N/N` and exits 1 on any miss. Any argument prints usage and exits 2. It needs Python 3.10 or newer and no network. Mutant copies of the engine are written to `.tmp/` (gitignored); inside them only, the default resample count is 100 to keep the run short. Only `verify.py` and `evaluate.py` are commands, the other modules are libraries.
 
 ## The gate
 
-1. Cohen's kappa, (po - pe) / (1 - pe), with a percentile bootstrap interval. Raw agreement is reported but never decides.
+1. Cohen's kappa, (po - pe) / (1 - pe), with a percentile bootstrap interval. The report shows raw agreement, but it never decides.
 2. Accept only when the lower bound of the interval is at or above the kappa threshold.
-3. Length probe: inside each human class, split answers at the median length and compare the grader pass rate of the long half with the short half.
+3. Length probe: inside each human class, split answers at the median length. Then compare the grader pass rate of the long half with the short half.
 4. Position probe: inside each human class, take the largest minus the smallest grader pass rate over the four answer positions.
 5. A probe fails when its gap is above the tolerance. The gap is an exact fraction of counts, so a gap of exactly 0.25 passes. A probe that cannot be computed fails closed, and a tolerance that is not finite is refused.
 6. A set with one human class, an undefined kappa, bad labels or non-finite scores is refused or raises ValueError. It never passes.
